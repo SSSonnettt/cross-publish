@@ -1,0 +1,79 @@
+# cross-publish 平台配置文件
+# 用于指定各平台的默认配置和发布参数
+# 文章级别的覆盖配置在 MDX metadata.platforms 中
+
+platforms:
+  juejin:
+    name: 掘金
+    enabled: true
+    editor_url: https://juejin.cn/editor/drafts/new
+    login_url: https://juejin.cn/login
+    default_category: 前端
+    categories:
+      - 前端
+      - 后端
+      - Android
+      - iOS
+      - 人工智能
+      - 开发工具
+      - 代码人生
+      - 阅读
+    max_tags: 5
+    format: markdown
+    notes: |
+      支持 Markdown 原生格式。
+      需要登录态，无公开 API。
+      新文章发布后进入审核队列（通常 1-2 小时）。
+
+  zhihu:
+    name: 知乎
+    enabled: false  # MVP 后启用
+    editor_url: https://zhuanlan.zhihu.com/write
+    login_url: https://www.zhihu.com/signin
+    default_column: ""
+    max_tags: 5
+    format: html
+    notes: |
+      编辑器为富文本，不支持 Markdown，需要转为 HTML。
+      标题偏好提问式或争议式，开头适合故事化引入。
+      可发布到专栏（需提前创建）。
+
+  jianshu:
+    name: 简书
+    enabled: false  # MVP 后启用
+    editor_url: https://www.jianshu.com/writer
+    login_url: https://www.jianshu.com/sign_in
+    default_notebook: ""
+    max_tags: 5
+    format: markdown
+    notes: |
+      支持 Markdown 原生格式。
+      风格偏生活化/叙事化。
+      可投稿到专题（需审核）。
+      末尾适合加"下篇预告"联动。
+
+  csdn:
+    name: CSDN
+    enabled: false  # 后续扩展
+    editor_url: https://editor.csdn.net/md/
+    login_url: https://passport.csdn.net/login
+    default_category: 前端
+    max_tags: 5
+    format: markdown
+    notes: |
+      支持 Markdown 原生格式。
+      可能有官方 API（待调研）。
+      社区以 Java/Python/C++ 为主，前端内容也有受众。
+
+  segmentfault:
+    name: SegmentFault
+    enabled: false  # 后续扩展
+    editor_url: https://segmentfault.com/write
+    login_url: https://segmentfault.com/user/login
+    default_category: 前端
+    max_tags: 5
+    format: markdown
+    notes: |
+      支持 Markdown 原生格式。
+      与掘金用户画像接近，但更偏向问答社区。
+      注意文章与已有问题的去重。
